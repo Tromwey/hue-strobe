@@ -1,0 +1,48 @@
+/* Hue Strobe: el cuarto está a oscuras y el único color es el de las luces. Nada parpadea a propósito. */
+:root {
+  color-scheme: dark;
+  --fondo: #000;
+  --superficie: #17171a;
+  --linea: rgb(255 255 255 / .14);
+  --texto: #f2f2f2;
+  --suave: rgb(255 255 255 / .68);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--suave); }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--texto); outline-offset: 4px; border-radius: 4px; }
+h1 { margin: 0; font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.25rem); line-height: 1.08; letter-spacing: -.022em; text-wrap: balance; }
+h2 { margin: 2.6rem 0 .5rem; font-size: 1.3rem; line-height: 1.3; letter-spacing: -.01em; }
+p, ul, ol { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.25rem; }
+li { margin-bottom: .4rem; }
+
+.columna { width: min(100% - 40px, 40rem); margin-inline: auto; }
+.entrada { margin-top: .75rem; color: var(--suave); font-size: 1.2rem; line-height: 1.45; text-wrap: pretty; }
+
+/* Portada: el cuarto visto desde arriba, como la vista previa de la app */
+.cuarto { position: relative; display: grid; align-items: center; min-height: min(78vh, 44rem); padding-block: 8rem; overflow-x: clip; }
+.cuarto > .columna, .cuarto + .columna { position: relative; }
+.luz { position: absolute; left: var(--x); top: var(--y); width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--c);
+  box-shadow: 0 0 26px 4px var(--c), 0 0 120px 34px color-mix(in srgb, var(--c) 42%, transparent); }
+
+/* Páginas de texto */
+.barra { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding-block: 1.5rem; }
+.marca { display: flex; gap: .7rem; align-items: center; margin-right: auto; font-weight: 600; text-decoration: none; }
+.marca img { width: 34px; height: 34px; border-radius: 8px; }
+main.columna { padding-block: 2.5rem 1rem; }
+.fecha { margin-top: .6rem; color: var(--suave); }
+.contacto { margin: 2rem 0 0; padding: 1.25rem 1.4rem; border-radius: 14px; background: var(--superficie); }
+.contacto p { margin: 0; }
+.contacto a { font-size: 1.3rem; font-weight: 600; overflow-wrap: anywhere; }
+.contacto p + p { margin-top: .5rem; color: var(--suave); }
+
+footer { margin-top: 4rem; padding-block: 1.5rem 3rem; border-top: 1px solid var(--linea); color: var(--suave); font-size: .9rem; line-height: 1.5; }
+footer p { margin-bottom: .5rem; }
